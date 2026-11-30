@@ -1,0 +1,18 @@
+# Demo pública del frontend en Render: sitio estático (plan gratuito).
+# /api/* se reenvía a la API (render.yaml del repo del backend). Si la API tiene
+# otro nombre, cambiá la URL de la regla /api/*.
+services:
+  # Frontend: sitio estático. /api/* se reenvía a la API, así el navegador
+  # ve un solo origen y la sesión y el CSRF funcionan sin CORS.
+  - type: web
+    name: turnos-demo
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /api/*
+        destination: https://turnos-demo-api.onrender.com/api/*
+      - type: rewrite
+        source: /*
+        destination: /index.html

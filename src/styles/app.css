@@ -1,0 +1,225 @@
+/*
+ * Sistema de diseño (Tailwind v4).
+ *
+ * Los tokens de @theme generan las utilidades: bg-brand, text-ink-soft,
+ * shadow-card, etc. Para cambiar la identidad visual se editan solo aquí.
+ * `global.css` conserva los estilos de las pantallas todavía no migradas.
+ */
+/*
+ * Durante la migración no se incluye el reset (preflight) para no alterar las
+ * pantallas que todavía usan global.css. Al terminar se reemplaza por:
+ * @import "tailwindcss";
+ */
+/*
+ * `legacy` (global.css, en retiro) va antes que las utilidades: si una pantalla
+ * migrada usa Tailwind, sus clases siempre ganan sobre las reglas viejas.
+ */
+@layer theme, base, legacy, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import './global.css' layer(legacy);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Marca */
+  --color-brand: #3928d8;
+  --color-brand-strong: #2f20bd;
+  --color-brand-soft: #efedff;
+
+  /* Texto y superficies */
+  --color-ink: #24233a;
+  --color-ink-soft: #5e5c72; /* contraste AA sobre blanco y sobre canvas */
+  --color-line: #e3e1ef; /* separadores y bordes de tarjetas */
+  --color-field: #8f8da5; /* bordes de campos: contraste 3:1 sobre blanco (WCAG 1.4.11) */
+  --color-canvas: #f1f0f8;
+  --color-surface: #ffffff;
+
+  /* Acento verde agua: disponible, confirmado, contacto. */
+  --color-accent: #0b7a68; /* texto sobre blanco: contraste AA */
+  --color-accent-strong: #08665a;
+  --color-accent-soft: #d3f6ee;
+
+  /* Estados */
+  --color-success: #0b7a68;
+  --color-success-soft: #d3f6ee;
+  --color-warning: #9a4a00;
+  --color-warning-soft: #ffe7d1;
+  --color-danger: #a62224;
+  --color-danger-soft: #fff0ef;
+  --color-whatsapp: #1a8d4c;
+
+  /* Sombras */
+  --shadow-card: 0 1px 2px rgb(36 35 58 / 4%), 0 8px 24px rgb(36 35 58 / 6%);
+  --shadow-raised: 0 12px 32px rgb(57 40 216 / 18%);
+}
+
+@layer base {
+  html {
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Foco visible en toda la aplicación al navegar con teclado. */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* La barra del aviso es un temporizador, no un adorno: conserva su duración. */
+    .toast-timer {
+      animation-duration: 4s !important;
+    }
+  }
+}
+
+/* Entrada del panel lateral (Drawer) y de su fondo. */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes check-pop {
+  0% {
+    transform: scale(0);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes draw-check {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ring-out {
+  from {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Recorrido guiado (driver.js) con los colores del panel. */
+.driver-popover.panel-tour {
+  max-width: 22rem;
+  padding: 1.25rem;
+  border-radius: 1.25rem;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  box-shadow: 0 20px 50px rgb(18 14 61 / 35%);
+}
+
+.driver-popover.panel-tour .driver-popover-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-family: var(--font-sans);
+}
+
+.driver-popover.panel-tour .driver-popover-description {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.driver-popover.panel-tour .driver-popover-footer {
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.driver-popover.panel-tour .driver-popover-progress-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-brand);
+}
+
+.driver-popover.panel-tour .driver-popover-footer button {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-shadow: none;
+}
+
+.driver-popover.panel-tour .driver-popover-footer button:hover {
+  border-color: var(--color-brand);
+  color: var(--color-brand);
+}
+
+.driver-popover.panel-tour .driver-popover-footer .driver-popover-next-btn {
+  border-color: transparent;
+  background: var(--color-brand);
+  color: white;
+}
+
+.driver-popover.panel-tour .driver-popover-footer .driver-popover-next-btn:hover {
+  background: var(--color-brand-strong);
+  color: white;
+}
+
+.driver-popover.panel-tour .driver-popover-close-btn {
+  color: var(--color-ink-soft);
+}
+
+/* Aviso de éxito: entra bajando y su barra se vacía mientras está visible. */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes toast-timer {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
